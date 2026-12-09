@@ -15,8 +15,8 @@ export function errorHandler(
   _next: NextFunction,
 ): void {
   const isProduction = env.NODE_ENV === 'production';
-
-  console.log('[errorHandler]', req.requestId, err.message);
+  //DETRÁS DE CADA CONSOLE LOG VA EL IF BOLLERA
+  if (env.DEPURACION == 1) console.log('[errorHandler]', req.requestId, err.message);
 
   console.error(
     JSON.stringify({
@@ -28,6 +28,12 @@ export function errorHandler(
 
   // Expected errors: thrown on purpose by our code (400, 404...).
   if (err instanceof AppError) {
+    res.status(err.statusCode).json({ error: err.code ?? 'ERROR', message: err.message });
+    return;
+  }
+
+  //REGISTRAMOS EL ERROR EN LA APP
+  if (err instanceof AppErrorDescription) {
     res.status(err.statusCode).json({ error: err.code ?? 'ERROR', message: err.message });
     return;
   }

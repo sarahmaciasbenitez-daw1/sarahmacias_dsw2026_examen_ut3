@@ -6,22 +6,20 @@ import type { NextFunction, Request, Response } from 'express';
 import { AppError } from '../errors/AppError.js';
 import * as articlesService from '../services/articlesService.js';
 import { AppErrorDescription } from '../errors/AppErrorDescription.js';
+import { env } from '../config/env.js';
 
 export function list(req: Request, res: Response, next: NextFunction): void {
   try {
     // req.query always arrives as text: the controller converts it.
     const page = Number(req.query.page ?? 1);
     const limit = Number(req.query.limit ?? 20);
-    res.json(articlesService.list(page, limit));
+    //AÑADIMOS EL PARAMETRO DE CONSULTA SIN DESCRIPCIÓN
+    const sinDescripcion = Number(req.query.sinDescripcion ?? 0);
+    //AÑADIMOS sinDescripcion en el LIST
+    res.json(articlesService.list(page, limit, sinDescripcion));
   } catch (err) {
     next(err);
   }
-    const sinDescripcion = typeof req.query.sinDescripcion === 'string' ? req.query.sinDescripcion.trim() : '';
-    res.json(articlesService.list(page, limit, sinDescripcion || undefined));
-    
-    const filteredDocuments = sinDescripcion.filter(
-    (sinDescripcion) => sinDescripcion.title === 'sin Descripción',
-  );
 }
 
 export function getById(req: Request, res: Response, next: NextFunction): void {
@@ -37,19 +35,27 @@ export function getById(req: Request, res: Response, next: NextFunction): void {
 }
 
 export function create(req: Request, res: Response, next: NextFunction): void {
-  console.log('[4] articlesController.create', req.requestId);
-
+  if (env.DEPURACION == 1) console.log('[4] articlesController.create', req.requestId);
   try {
-    const { title, description } = req.body;
+    let { title, description } = req.body;
     if (!title || typeof title !== 'string') {
-      throw new AppErrorDescription(400, 'Missing required field: title', 'BAD_REQUEST');
+      throw new AppError(400, 'Missing required field: title', 'BAD_REQUEST');
+    }
+
+    //si "description" es indefinido o esta vacio le asignamos "Sin descripción"
+    if (typeof description == 'undefined' || description == "") {
+      description = "Sin descripción"
+    }
+
+    if (description == "ERROR") {
+      throw new AppErrorDescription(400, 'Description must not contain ERROR', 'INVALID_DESCRIPTION');
     }
     const article = articlesService.create(
       title.trim(),
       typeof description === 'string' ? description.trim() : '',
     );
 
-    console.log('[5] Respuesta preparada: 201', req.requestId, { data: article });
+    if (env.DEPURACION == 1) console.log('[5] Respuesta preparada: 201', req.requestId, { data: article });
     
     res.status(201).json({ data: article });
   } catch (err) {

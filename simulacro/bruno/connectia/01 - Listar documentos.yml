@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/v1/admin/documents"
+  url: "{{baseUrl}}/api/v1/notices/"
   auth: inherit
 
 settings:

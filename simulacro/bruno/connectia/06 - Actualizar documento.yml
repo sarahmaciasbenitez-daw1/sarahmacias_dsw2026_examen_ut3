@@ -8,10 +8,7 @@ http:
   url: "{{baseUrl}}/api/v1/admin/documents/{{documentId}}"
   body:
     type: json
-    data: |-
-      {
-        "title": "Y"
-      }
+    data: '{ "description": "hola" }'
   auth: inherit
 
 runtime:

@@ -5,12 +5,12 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/admin/documents"
+  url: "{{baseUrl}}/api/v1/notices"
   body:
     type: json
     data: |-
       {
-        "title": "X"
+        "title": "noticia"
       }
   auth: inherit
 
