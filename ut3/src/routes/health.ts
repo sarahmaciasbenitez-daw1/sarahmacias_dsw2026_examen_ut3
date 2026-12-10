@@ -1,5 +1,5 @@
-// GET /health/live — created in Topic 03 and kept as-is in every later topic.
-// Response body is EXACTLY { "status": "live" }; no other fields.
+// GET /health/live: comprueba que el servidor está vivo.
+// El body es EXACTAMENTE { "status": "live" }, sin más campos.
 
 import { Router } from 'express';
 
