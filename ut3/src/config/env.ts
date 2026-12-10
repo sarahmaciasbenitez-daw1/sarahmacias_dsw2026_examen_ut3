@@ -9,6 +9,6 @@ process.loadEnvFile();
 export const env = {
   PORT: Number(process.env.PORT ?? 4000),
   NODE_ENV: process.env.NODE_ENV ?? 'development',
-  //PONLO EN NÚMERO NO EN TEXTO GILIPOLLAS
+  //PONLO EN NÚMERO NO EN TEXTO 
   DEPURACION: Number(process.env.DEPURACION ?? 0),
 };

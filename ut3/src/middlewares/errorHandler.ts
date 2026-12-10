@@ -15,7 +15,7 @@ export function errorHandler(
   _next: NextFunction,
 ): void {
   const isProduction = env.NODE_ENV === 'production';
-  //DETRÁS DE CADA CONSOLE LOG VA EL IF BOLLERA
+  //DETRÁS DE CADA CONSOLE LOG VA EL IF 
   if (env.DEPURACION == 1) console.log('[errorHandler]', req.requestId, err.message);
 
   console.error(
@@ -41,8 +41,8 @@ export function errorHandler(
   // express.json() throws a SyntaxError when the body is not valid JSON.
   // It is the client's fault, so it is a 400, not a 500.
   if (err instanceof SyntaxError && 'body' in err) {
-    res.status(400).json({ error: 'INVALID_DESCRIPTION', message: 'Description must not contain ERROR' });
-    return;
+  res.status(400).json({ error: 'INVALID_JSON', message: 'Request body is not valid JSON' });
+  return;
   }
 
   // Anything else is unexpected: 500, without internal details in production.
