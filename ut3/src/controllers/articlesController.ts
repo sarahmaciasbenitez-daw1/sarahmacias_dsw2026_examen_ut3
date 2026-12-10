@@ -15,8 +15,7 @@ export function list(req: Request, res: Response, next: NextFunction): void {
     const limit = Number(req.query.limit ?? 20); // elementos por página (por defecto 20)
     // EXAMEN UT3: nuevo parámetro de consulta opcional sinDescripcion.
     // Si no se envía vale 0, es decir, el listado se comporta como antes.
-    const sinDescripcion = Number(req.query.sinDescripcion ?? 0);
-    // EXAMEN UT3: se pasa sinDescripcion al service, que aplica el filtro
+z    // EXAMEN UT3: se pasa sinDescripcion al service, que aplica el filtro
     res.json(articlesService.list(page, limit, sinDescripcion));
   } catch (err) {
     next(err);
