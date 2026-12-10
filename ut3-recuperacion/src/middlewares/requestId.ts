@@ -13,7 +13,7 @@ declare global {
 
 export function requestId(req: Request, _res: Response, next: NextFunction): void {
   req.requestId = randomUUID();
-  if (env.DEPURACION === 1) {
+  if (env.MANTENIMIENTO === 1) {
     console.log('[1] requestId', req.requestId);
   }
   next();

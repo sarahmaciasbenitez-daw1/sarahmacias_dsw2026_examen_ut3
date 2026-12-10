@@ -11,6 +11,7 @@ import { errorHandler } from './middlewares/errorHandler.js';
 import { logger } from './middlewares/logger.js';
 import { notFound } from './middlewares/notFound.js';
 import { requestId } from './middlewares/requestId.js';
+//import { maintenance } from './middlewares/maintenance.js';
 import { articlesRouter } from './routes/articles.js';
 import { healthRouter } from './routes/health.js';
 
@@ -22,7 +23,7 @@ export function createApp(): Application {
   app.use(express.json());
 
   app.use((req, _res, next) => {
-    if (env.DEPURACION === 1) {
+    if (env.MANTENIMIENTO === 1) {
       console.log('[3] JSON procesado', req.requestId, req.body);
     }
     next();

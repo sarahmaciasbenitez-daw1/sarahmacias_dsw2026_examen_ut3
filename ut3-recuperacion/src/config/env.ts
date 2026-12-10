@@ -7,8 +7,9 @@
 process.loadEnvFile();
 
 export const env = {
-  PORT: Number(process.env.PORT ?? 3000),
+  PORT: Number(process.env.PORT ?? 4000),
   NODE_ENV: process.env.NODE_ENV ?? 'development',
   // Sin configuración explícita, los mensajes de depuración están desactivados.
-  DEPURACION: Number(process.env.DEPURACION ?? 0),
+  //DEPURACION: Number(process.env.DEPURACION ?? 0),
+  MANTENIMIENTO: Number(process.env.MANTENIMIENTO ?? 0),
 };

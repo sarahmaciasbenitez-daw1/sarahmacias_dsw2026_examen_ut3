@@ -16,7 +16,7 @@ export function errorHandler(
 ): void {
   const isProduction = env.NODE_ENV === 'production';
 
-  if (env.DEPURACION === 1) {
+  if (env.MANTENIMIENTO === 1) {
     console.log('[errorHandler]', req.requestId, err.message);
   }
 
@@ -43,13 +43,13 @@ export function errorHandler(
   // express.json() throws a SyntaxError when the body is not valid JSON.
   // It is the client's fault, so it is a 400, not a 500.
   if (err instanceof SyntaxError && 'body' in err) {
-    res.status(400).json({ error: 'INVALID_JSON', message: 'Request body is not valid JSON' });
+    res.status(400).json({ error: 'MAINTENANCE', message: 'Service temporarily unavailable' });
     return;
   }
 
   // Anything else is unexpected: 500, without internal details in production.
   res.status(500).json({
-    error: 'INTERNAL_ERROR',
-    message: isProduction ? 'An unexpected error occurred' : err.message,
+    error: 'MAINTENANCE',
+    message: isProduction ? 'Service temporarily unavailable' : err.message,
   });
 }

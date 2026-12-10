@@ -35,7 +35,7 @@ export function getById(req: Request, res: Response, next: NextFunction): void {
 }
 
 export function create(req: Request, res: Response, next: NextFunction): void {
-  if (env.DEPURACION === 1) {
+  if (env.MANTENIMIENTO === 1) {
     console.log('[4] articlesController.create', req.requestId);
   }
 
@@ -62,7 +62,7 @@ export function create(req: Request, res: Response, next: NextFunction): void {
 
     const article = articlesService.create(title.trim(), articleDescription);
 
-    if (env.DEPURACION === 1) {
+    if (env.MANTENIMIENTO === 1) {
       console.log('[5] Respuesta preparada: 201', req.requestId, { data: article });
     }
     
